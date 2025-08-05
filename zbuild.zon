@@ -1,0 +1,25 @@
+.{
+    .name = .snapi,
+    .version = "0.0.0",
+    .fingerprint = 0xf1edec2ff2187e8d,
+    .minimum_zig_version = "0.14.1",
+    .paths = .{ "build.zig", "build.zig.zon", "binding" },
+    .dependencies = .{
+        .snappy = .{
+            .url = "git+https://github.com/chainsafe/snappy#7f30207aadbf9509b51ce9e0d4cdb7ae83a2a86e",
+        },
+        .napi = .{
+            .url = "git+https://github.com/chainsafe/napi-z#8a1f1fe7e48d619bc68397896b0726ace9b2f61f",
+        },
+    },
+    .libraries = .{
+        .snapi = .{
+            .root_module = .{
+                .root_source_file = "binding/napi.zig",
+                .imports = .{ .snappy, .napi },
+            },
+            .linkage = .dynamic,
+            .dest_sub_path = "snapi.node",
+        },
+    },
+}

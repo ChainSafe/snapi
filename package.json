@@ -1,4 +1,38 @@
 {
-  "name": "snapi",
-  "packageManager": "yarn@4.9.2"
+  "name": "@chainsafe/snapi",
+  "description": "A NAPI wrapper for the snappy compression library",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "yarn@4.9.2",
+  "scripts": {
+    "build": "tsc",
+    "bench": "NODE_OPTIONS='--max-old-space-size=4096 --loader=ts-node/esm' benchmark bench/index.test.ts",
+    "test": "vitest run test/index.test.ts"
+  },
+  "napi": {
+    "binaryName": "snapi",
+    "targets": [
+      "x86_64-apple-darwin",
+      "x86_64-unknown-linux-gnu",
+      "x86_64-unknown-linux-musl",
+      "x86_64-pc-windows-msvc",
+      "aarch64-apple-darwin",
+      "aarch64-unknown-linux-gnu"
+    ]
+  },
+  "dependencies": {
+    "@chainsafe/napi-z": "^0.1.1"
+  },
+  "devDependencies": {
+    "@chainsafe/benchmark": "^2.0.1",
+    "@chainsafe/snappy-wasm": "^0.5.0",
+    "@types/node": "^24.1.0",
+    "@types/snappyjs": "^0.7.1",
+    "snappy": "^7.3.1",
+    "snappyjs": "^0.7.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  }
 }
